@@ -160,6 +160,9 @@ train or bus is actually coming — and what to do when it isn't."*
 
 ## 6. Feature Set (mapped to pain points)
 
+> **Scope decision:** MVP targets **rail + bus** together (light rail deferred to
+> a later release). Rail uses RailData REST; bus uses BUSDV2 + GTFS-RT.
+
 ### MVP (v0.1) — "Reliable real-time + alerts"
 - **Saved trips / favorites** with one-tap live status on the home screen. *(→9,18)*
 - **Real-time train status & DepartureVision-style board** per station, showing
@@ -256,6 +259,16 @@ in the app binary.
 ---
 
 ## 9. Risks & Open Questions to Verify (before/early in build)
+
+> **Update (2026-06-02):** Most of these are now resolved — see
+> `docs/OPEN-QUESTIONS.md` for the resolution log. Summary: Q3/Q5/Q6/Q7/Q8
+> resolved from public client source + docs; **Q1 (legal read on commercial use)
+> and Q2 (register on the NJT portal for credentials) need you** and are the only
+> blockers (Q2 blocks live data; Q1 blocks monetizing — neither blocks
+> scaffolding). Routing recommendation firmed up to **self-hosted OpenTripPlanner**
+> because Google Routes is the dominant cost (~$900–$1,350/mo at 100k plans),
+> while native iOS map rendering is effectively free.
+
 1. **Commercial-use clause** on the NJT feed — get legal read; consider pursuing
    an official data/branding license. *(Highest-priority risk.)*
 2. **Register on developer.njtransit.com** and confirm gated specifics: exact
