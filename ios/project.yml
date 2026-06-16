@@ -1,0 +1,49 @@
+# XcodeGen spec — regenerates SuperTransitNJ.xcodeproj deterministically.
+# Install: `brew install xcodegen`; then in this directory run `xcodegen generate`.
+# The .xcodeproj is intentionally not committed; it is derived from this file.
+name: SuperTransitNJ
+options:
+  bundleIdPrefix: com.supertransitnj
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: "" # set your Apple Developer Team ID
+
+targets:
+  SuperTransitNJ:
+    type: application
+    platform: iOS
+    sources:
+      - path: SuperTransitNJ
+    info:
+      path: SuperTransitNJ/Info.plist
+      properties:
+        CFBundleDisplayName: SuperTransitNJ
+        UILaunchScreen: {}
+        # Backend base URL — override per build configuration as needed.
+        STNJBackendBaseURL: "http://localhost:8080"
+        # Allow plain HTTP only to localhost during development. Production must
+        # use HTTPS; remove this exception before shipping.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.supertransitnj.app
+        GENERATE_INFOPLIST_FILE: NO
+
+  SuperTransitNJTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: SuperTransitNJTests
+    dependencies:
+      - target: SuperTransitNJ
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.supertransitnj.app.tests
