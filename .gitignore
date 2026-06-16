@@ -1,0 +1,15 @@
+# Go
+/backend/bin/
+*.out
+*.test
+
+# Xcode / iOS (project is generated from ios/project.yml via XcodeGen)
+ios/SuperTransitNJ.xcodeproj/
+ios/*.xcworkspace/
+ios/DerivedData/
+**/xcuserdata/
+.DS_Store
+
+# Secrets — NJ Transit credentials are never committed
+.env
+*.local.env
